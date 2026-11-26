@@ -11,7 +11,7 @@ y = 180
 moeda_x = 100
 moeda_y = 100
 pontos = 0
-vidas = 3                                               # NOVO
+vidas = 3
 inimigo_x = 100
 inimigo_y = 300
 velocidade = 3
@@ -44,6 +44,7 @@ while rodando:
     inimigo_x = inimigo_x + velocidade
     if inimigo_x < 0 or inimigo_x > 560:
         velocidade = -velocidade
+        inimigo_y = random.randint(0, 360)    # NOVO
 
     jogador = pygame.Rect(x, y, 40, 40)
     moeda = pygame.Rect(moeda_x, moeda_y, 20, 20)
@@ -52,13 +53,18 @@ while rodando:
         moeda_x = random.randint(0, 580)
         moeda_y = random.randint(0, 380)
         pontos = pontos + 1
+        if velocidade > 0:
+            velocidade = velocidade + 0.5
+        else:
+            velocidade = velocidade - 0.5
     if jogador.colliderect(inimigo):
         x = 280
         y = 180
-        vidas = vidas - 1                               # MUDOU (antes era pontos = 0)
-        if vidas == 0:                                  # NOVO
-            pontos = 0                                  # NOVO
-            vidas = 3                                   # NOVO
+        vidas = vidas - 1
+        if vidas == 0:
+            pontos = 0
+            vidas = 3
+            velocidade = 3
 
     tela.fill((30, 30, 30))
     pygame.draw.rect(tela, (0, 200, 0), (x, y, 40, 40))
@@ -66,8 +72,8 @@ while rodando:
     pygame.draw.rect(tela, (220, 0, 0), (inimigo_x, inimigo_y, 40, 40))
     texto = fonte.render("Pontos: " + str(pontos), True, (255, 255, 255))
     tela.blit(texto, (10, 10))
-    texto_vidas = fonte.render("Vidas: " + str(vidas), True, (255, 255, 255))   # NOVO
-    tela.blit(texto_vidas, (10, 40))                                            # NOVO
+    texto_vidas = fonte.render("Vidas: " + str(vidas), True, (255, 255, 255))
+    tela.blit(texto_vidas, (10, 40))
     pygame.display.flip()
     relogio.tick(60)
 
