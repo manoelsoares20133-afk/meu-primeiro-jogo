@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Meu portfólio</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 40px;
+        }
+        h1 {
+            color: #00c800;
+        }
+        .cartao {
+            background-color: #2d2d2d;
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+        button {                            /* NOVO */
+            background-color: #00c800;      /* NOVO */
+            border: none;                   /* NOVO */
+            border-radius: 8px;             /* NOVO */
+            padding: 10px 20px;             /* NOVO */
+            font-size: 16px;                /* NOVO */
+            cursor: pointer;                /* NOVO */
+        }
+    </style>
+</head>
+<body>
+    <h1>Meu portfólio</h1>
+    <p>Aqui eu mostro o que estou aprendendo a programar.</p>
+
+    <div class="cartao">
+        <h2>Meu primeiro jogo</h2>
+        <p>Feito em Python com Pygame: moeda, placar, inimigo e vidas.</p>
+    </div>
+
+    <p id="contador">Cliques: 0</p>                          <!-- NOVO -->
+    <button onclick="clicou()">Clique aqui</button>          <!-- NOVO -->
+
+                                <script>
+    let cliques = 0;
+    function clicou() {
+        cliques = cliques + 1;
+        let mensagem = "Cliques: " + cliques;
+        if (cliques == 10) {
+            mensagem = "Cliques: 10. Você está entediado?";
+        } else if (cliques == 25) {
+            mensagem = "Cliques: 25. Tá, eu entendi, você gosta de clicar.";
+        } else if (cliques == 50) {
+            mensagem = "Cliques: 50. Você tem muito tempo livre!";
+        }
+        document.getElementById("contador").textContent = mensagem;
+    }
+</script>          <!-- NOVO -->
+</body>
+</html>
