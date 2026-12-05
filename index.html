@@ -21,13 +21,20 @@
             max-width: 400px;
             margin: 20px auto;
         }
-        button {                            /* NOVO */
-            background-color: #00c800;      /* NOVO */
-            border: none;                   /* NOVO */
-            border-radius: 8px;             /* NOVO */
-            padding: 10px 20px;             /* NOVO */
-            font-size: 16px;                /* NOVO */
-            cursor: pointer;                /* NOVO */
+        button {
+            background-color: #00c800;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        input {                                 /* NOVO */
+            padding: 10px;                      /* NOVO */
+            font-size: 16px;                    /* NOVO */
+            border-radius: 8px;                 /* NOVO */
+            border: none;                       /* NOVO */
+            width: 80px;                        /* NOVO */
         }
     </style>
 </head>
@@ -40,23 +47,49 @@
         <p>Feito em Python com Pygame: moeda, placar, inimigo e vidas.</p>
     </div>
 
-    <p id="contador">Cliques: 0</p>                          <!-- NOVO -->
-    <button onclick="clicou()">Clique aqui</button>          <!-- NOVO -->
+    <div class="cartao">                                                    <!-- NOVO -->
+        <h2>Adivinhe o número</h2>                                          <!-- NOVO -->
+        <p>Estou pensando num número de 1 a 100.</p>                        <!-- NOVO -->
+        <input type="number" id="palpite">                                  <!-- NOVO -->
+        <button onclick="chutar()">Chutar</button>                          <!-- NOVO -->
+        <p id="resposta"></p>                                               <!-- NOVO -->
+    </div>                                                                  <!-- NOVO -->
 
-                                <script>
-    let cliques = 0;
-    function clicou() {
-        cliques = cliques + 1;
-        let mensagem = "Cliques: " + cliques;
-        if (cliques == 10) {
-            mensagem = "Cliques: 10. Você está entediado?";
-        } else if (cliques == 25) {
-            mensagem = "Cliques: 25. Tá, eu entendi, você gosta de clicar.";
-        } else if (cliques == 50) {
-            mensagem = "Cliques: 50. Você tem muito tempo livre!";
+    <p id="contador">Cliques: 0</p>
+    <button onclick="clicou()">Clique aqui</button>
+
+    <script>
+        let cliques = 0;
+        function clicou() {
+            cliques = cliques + 1;
+            let mensagem = "Cliques: " + cliques;
+            if (cliques == 10) {
+                mensagem = "Cliques: 10. Você está entediado?";
+            } else if (cliques == 25) {
+                mensagem = "Cliques: 25. Tá, eu entendi, você gosta de clicar.";
+            } else if (cliques == 50) {
+                mensagem = "Cliques: 50. Você tem muito tempo livre!";
+            }
+            document.getElementById("contador").textContent = mensagem;
         }
-        document.getElementById("contador").textContent = mensagem;
-    }
-</script>          <!-- NOVO -->
+
+        let numeroSecreto = Math.floor(Math.random() * 100) + 1;           // NOVO
+        let tentativas = 0;                                                 // NOVO
+        function chutar() {                                                 // NOVO
+            let palpite = Number(document.getElementById("palpite").value); // NOVO
+            tentativas = tentativas + 1;                                    // NOVO
+            let resposta = "";                                              // NOVO
+            if (palpite == numeroSecreto) {                                 // NOVO
+                resposta = "Acertou em " + tentativas + " tentativas! Chutei outro número, tenta de novo.";   // NOVO
+                numeroSecreto = Math.floor(Math.random() * 100) + 1;       // NOVO
+                tentativas = 0;                                             // NOVO
+            } else if (palpite < numeroSecreto) {                           // NOVO
+                resposta = "O número secreto é maior!";                     // NOVO
+            } else {                                                        // NOVO
+                resposta = "O número secreto é menor!";                     // NOVO
+            }                                                               // NOVO
+            document.getElementById("resposta").textContent = resposta;    // NOVO
+        }                                                                   // NOVO
+    </script>
 </body>
 </html>
