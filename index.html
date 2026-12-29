@@ -29,12 +29,23 @@
             font-size: 16px;
             cursor: pointer;
         }
-        input {                                 /* NOVO */
-            padding: 10px;                      /* NOVO */
-            font-size: 16px;                    /* NOVO */
-            border-radius: 8px;                 /* NOVO */
-            border: none;                       /* NOVO */
-            width: 80px;                        /* NOVO */
+        a.btn {
+            display: inline-block;
+            background-color: #00c800;
+            color: #000;
+            font-weight: bold;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 16px;
+            text-decoration: none;
+            margin-top: 8px;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            width: 80px;
         }
     </style>
 </head>
@@ -43,17 +54,23 @@
     <p>Aqui eu mostro o que estou aprendendo a programar.</p>
 
     <div class="cartao">
+        <h2>Brasileirão Manager 27</h2>
+        <p>Jogo de gerente de futebol no navegador: 40 times, jogadores reais, mercado de transferências, Copa do Brasil, Libertadores e várias temporadas.</p>
+        <a class="btn" href="https://manoelsoares20133-afk.github.io/brasileirao-manager-27/" target="_blank" rel="noopener">Jogar</a>
+    </div>
+
+    <div class="cartao">
         <h2>Meu primeiro jogo</h2>
         <p>Feito em Python com Pygame: moeda, placar, inimigo e vidas.</p>
     </div>
 
-    <div class="cartao">                                                    <!-- NOVO -->
-        <h2>Adivinhe o número</h2>                                          <!-- NOVO -->
-        <p>Estou pensando num número de 1 a 100.</p>                        <!-- NOVO -->
-        <input type="number" id="palpite">                                  <!-- NOVO -->
-        <button onclick="chutar()">Chutar</button>                          <!-- NOVO -->
-        <p id="resposta"></p>                                               <!-- NOVO -->
-    </div>                                                                  <!-- NOVO -->
+    <div class="cartao">
+        <h2>Adivinhe o número</h2>
+        <p>Estou pensando num número de 1 a 100.</p>
+        <input type="number" id="palpite">
+        <button onclick="chutar()">Chutar</button>
+        <p id="resposta"></p>
+    </div>
 
     <p id="contador">Cliques: 0</p>
     <button onclick="clicou()">Clique aqui</button>
@@ -73,23 +90,23 @@
             document.getElementById("contador").textContent = mensagem;
         }
 
-        let numeroSecreto = Math.floor(Math.random() * 100) + 1;           // NOVO
-        let tentativas = 0;                                                 // NOVO
-        function chutar() {                                                 // NOVO
-            let palpite = Number(document.getElementById("palpite").value); // NOVO
-            tentativas = tentativas + 1;                                    // NOVO
-            let resposta = "";                                              // NOVO
-            if (palpite == numeroSecreto) {                                 // NOVO
-                resposta = "Acertou em " + tentativas + " tentativas! Chutei outro número, tenta de novo.";   // NOVO
-                numeroSecreto = Math.floor(Math.random() * 100) + 1;       // NOVO
-                tentativas = 0;                                             // NOVO
-            } else if (palpite < numeroSecreto) {                           // NOVO
-                resposta = "O número secreto é maior!";                     // NOVO
-            } else {                                                        // NOVO
-                resposta = "O número secreto é menor!";                     // NOVO
-            }                                                               // NOVO
-            document.getElementById("resposta").textContent = resposta;    // NOVO
-        }                                                                   // NOVO
+        let numeroSecreto = Math.floor(Math.random() * 100) + 1;
+        let tentativas = 0;
+        function chutar() {
+            let palpite = Number(document.getElementById("palpite").value);
+            tentativas = tentativas + 1;
+            let resposta = "";
+            if (palpite == numeroSecreto) {
+                resposta = "Acertou em " + tentativas + " tentativas! Chutei outro número, tenta de novo.";
+                numeroSecreto = Math.floor(Math.random() * 100) + 1;
+                tentativas = 0;
+            } else if (palpite < numeroSecreto) {
+                resposta = "O número secreto é maior!";
+            } else {
+                resposta = "O número secreto é menor!";
+            }
+            document.getElementById("resposta").textContent = resposta;
+        }
     </script>
 </body>
 </html>
